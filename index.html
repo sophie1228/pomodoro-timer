@@ -6,42 +6,53 @@
   <title>柔和專注番茄鐘 · Pomodoro</title>
   <style>
     :root {
-      --bg: #F7F3EC;
-      --bg-accent: #EFE6D8;
+      --bg: #FAF3EB;
+      --bg-accent: #F2E3D4;
       --card: #FFFDF9;
-      --surface: #F5EFE6;
-      --surface-hover: #ECE3D6;
-      --accent: #CF8268;
-      --accent-hover: #BE7056;
-      --accent-soft: rgba(207, 130, 104, 0.14);
-      --accent-glow: rgba(207, 130, 104, 0.24);
+      --surface: #F3E9DE;
+      --surface-hover: #E9DDD0;
+      --tomato-light: #EAA08D;
+      --tomato-mid: #DA7B64;
+      --tomato-deep: #C86852;
+      --tomato-shadow: rgba(200, 104, 82, 0.28);
+      --accent: #C86852;
+      --accent-soft: rgba(200, 104, 82, 0.13);
+      --accent-glow: rgba(200, 104, 82, 0.22);
+      --stem-main: #7FA87C;
+      --stem-dark: #648E62;
+      --stem-highlight: #98BE94;
       --text: #3C3530;
       --muted: #8A7F76;
       --line: rgba(60, 53, 48, 0.08);
-      --shadow: 0 24px 60px rgba(82, 66, 51, 0.09), 0 4px 16px rgba(82, 66, 51, 0.04);
-      --radius-card: 28px;
+      --card-shadow: 0 18px 42px rgba(82, 66, 51, 0.07), 0 3px 10px rgba(82, 66, 51, 0.03);
     }
 
     body[data-mode="short"] {
-      --bg: #EEF4F0;
-      --bg-accent: #DCEAE1;
-      --surface: #E7F0EA;
-      --surface-hover: #DAE6DE;
-      --accent: #6E9B83;
-      --accent-hover: #5D8972;
-      --accent-soft: rgba(110, 155, 131, 0.15);
-      --accent-glow: rgba(110, 155, 131, 0.24);
+      --bg: #EEF5F0;
+      --bg-accent: #DAEADF;
+      --surface: #E3EEE7;
+      --surface-hover: #D5E5DB;
+      --tomato-light: #9EC6AC;
+      --tomato-mid: #76A58A;
+      --tomato-deep: #629176;
+      --tomato-shadow: rgba(98, 145, 118, 0.26);
+      --accent: #5D8B70;
+      --accent-soft: rgba(98, 145, 118, 0.14);
+      --accent-glow: rgba(98, 145, 118, 0.22);
     }
 
     body[data-mode="long"] {
-      --bg: #F1F2F7;
-      --bg-accent: #E2E5F0;
-      --surface: #E9EBF3;
-      --surface-hover: #DDE0EC;
-      --accent: #7B89B0;
-      --accent-hover: #6A78A0;
-      --accent-soft: rgba(123, 137, 176, 0.15);
-      --accent-glow: rgba(123, 137, 176, 0.24);
+      --bg: #FBF6EC;
+      --bg-accent: #F2E7D0;
+      --surface: #F2E9D7;
+      --surface-hover: #E8DCC5;
+      --tomato-light: #ECCD8E;
+      --tomato-mid: #D5A85E;
+      --tomato-deep: #C19349;
+      --tomato-shadow: rgba(193, 147, 73, 0.26);
+      --accent: #B3843A;
+      --accent-soft: rgba(193, 147, 73, 0.15);
+      --accent-glow: rgba(193, 147, 73, 0.22);
     }
 
     * {
@@ -57,49 +68,42 @@
     body {
       font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(circle at 18% 15%, var(--bg-accent) 0%, transparent 48%),
-        radial-gradient(circle at 85% 88%, var(--bg-accent) 0%, transparent 45%),
+        radial-gradient(circle at 20% 14%, var(--bg-accent) 0%, transparent 48%),
+        radial-gradient(circle at 84% 88%, var(--bg-accent) 0%, transparent 45%),
         var(--bg);
       color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      padding: 22px 16px 28px;
       transition: background-color 0.6s ease, color 0.4s ease;
       -webkit-font-smoothing: antialiased;
     }
 
     .app {
       width: 100%;
-      max-width: 520px;
+      max-width: 480px;
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 14px;
     }
 
-    .card {
-      background: var(--card);
-      border-radius: var(--radius-card);
-      padding: 28px 28px 30px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      transition: box-shadow 0.4s ease, border-color 0.4s ease;
-    }
-
-    /* Header */
+    /* Top bar outside the tomato */
     .topbar {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 22px;
+      gap: 10px;
+      padding: 0 4px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
-      font-size: 0.98rem;
+      gap: 8px;
+      font-size: 0.96rem;
       font-weight: 700;
       letter-spacing: 0.02em;
       color: var(--text);
@@ -109,7 +113,7 @@
       width: 11px;
       height: 11px;
       border-radius: 999px;
-      background: var(--accent);
+      background: var(--tomato-mid);
       box-shadow: 0 0 0 4px var(--accent-soft);
       transition: background-color 0.4s ease, box-shadow 0.4s ease;
     }
@@ -123,11 +127,11 @@
     .chip-btn {
       appearance: none;
       border: 1px solid var(--line);
-      background: var(--surface);
+      background: rgba(255, 253, 249, 0.85);
       color: var(--text);
       border-radius: 999px;
       padding: 7px 12px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
@@ -135,10 +139,11 @@
       align-items: center;
       gap: 5px;
       transition: background-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+      backdrop-filter: blur(6px);
     }
 
     .chip-btn:hover {
-      background: var(--surface-hover);
+      background: #FFFDF9;
     }
 
     .chip-btn:active {
@@ -149,16 +154,17 @@
       color: var(--muted);
     }
 
-    /* Mode Switcher */
+    /* Mode Switcher pills */
     .mode-switch {
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      background: var(--surface);
-      padding: 6px;
-      border-radius: 18px;
-      margin-bottom: 22px;
-      transition: background-color 0.4s ease;
+      background: rgba(255, 253, 249, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      padding: 5px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(82, 66, 51, 0.05);
     }
 
     .mode-btn {
@@ -167,10 +173,10 @@
       background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 10px 8px;
-      border-radius: 13px;
+      padding: 9px 6px;
+      border-radius: 999px;
       cursor: pointer;
       transition: all 0.25s ease;
       white-space: nowrap;
@@ -186,61 +192,21 @@
       box-shadow: 0 4px 12px rgba(60, 53, 48, 0.08);
     }
 
-    /* Focus Task Input */
-    .task-box {
-      margin-bottom: 18px;
-    }
-
-    .task-label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      margin-bottom: 7px;
-      text-align: center;
-    }
-
-    .task-input {
-      width: 100%;
-      border: 1.5px solid transparent;
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 14px;
-      padding: 11px 16px;
-      font-family: inherit;
-      font-size: 0.96rem;
-      font-weight: 500;
-      text-align: center;
-      outline: none;
-      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .task-input::placeholder {
-      color: var(--muted);
-      opacity: 0.72;
-    }
-
-    .task-input:focus {
-      background: var(--card);
-      border-color: var(--accent);
-      box-shadow: 0 0 0 4px var(--accent-soft);
-    }
-
     /* Completion Banner */
     .notice {
+      width: 100%;
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: var(--accent-soft);
+      background: var(--card);
       color: var(--text);
-      border: 1px solid var(--accent-glow);
-      border-radius: 14px;
+      border: 1.5px solid var(--accent-glow);
+      border-radius: 16px;
       padding: 10px 14px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      margin-bottom: 14px;
+      box-shadow: var(--card-shadow);
       animation: fadeIn 0.35s ease;
     }
 
@@ -268,32 +234,130 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Timer Display */
-    .timer-section {
+    /* Plump Soft Tomato Timer */
+    .tomato-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 2px;
+      position: relative;
+    }
+
+    .tomato-stem-wrap {
+      width: 168px;
+      height: 58px;
+      margin-bottom: -24px;
+      position: relative;
+      z-index: 3;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(72, 92, 66, 0.16));
+      transition: transform 0.5s ease;
+    }
+
+    body.running .tomato-stem-wrap {
+      transform: translateY(-1px) rotate(-1.5deg);
+    }
+
+    .tomato-stem-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tomato-body {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      border-radius: 47% 47% 45% 45% / 42% 42% 54% 54%;
+      background:
+        radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 42%),
+        radial-gradient(circle at 72% 84%, rgba(66, 36, 28, 0.16) 0%, rgba(66, 36, 28, 0) 48%),
+        linear-gradient(155deg, var(--tomato-light) 0%, var(--tomato-mid) 52%, var(--tomato-deep) 100%);
+      padding: 46px 30px 40px;
       text-align: center;
-      padding: 14px 0 22px;
+      color: #FFFDF9;
+      box-shadow:
+        0 28px 54px var(--tomato-shadow),
+        0 10px 22px rgba(82, 52, 42, 0.12),
+        inset 0 12px 26px rgba(255, 255, 255, 0.22),
+        inset 0 -16px 30px rgba(66, 36, 28, 0.14);
+      overflow: hidden;
+      z-index: 2;
+      transition: background 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    /* Matte soft glossy highlight on upper-left cheek */
+    .tomato-body::before {
+      content: "";
+      position: absolute;
+      top: 26px;
+      left: 16%;
+      width: 72px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 253, 249, 0.26);
+      transform: rotate(-28deg);
+      filter: blur(2px);
+      pointer-events: none;
+    }
+
+    /* Small secondary highlight dot */
+    .tomato-body::after {
+      content: "";
+      position: absolute;
+      top: 66px;
+      left: 13%;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255, 253, 249, 0.2);
+      filter: blur(1px);
+      pointer-events: none;
+    }
+
+    .tomato-ground-shadow {
+      width: 64%;
+      max-width: 270px;
+      height: 22px;
+      margin-top: -8px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, var(--tomato-shadow) 0%, transparent 72%);
+      z-index: 1;
+      pointer-events: none;
+      transition: background 0.5s ease;
+    }
+
+    .tomato-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 5px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #FFFDF9;
+      background: rgba(255, 253, 249, 0.22);
+      border: 1px solid rgba(255, 253, 249, 0.34);
+      padding: 5px 15px;
       border-radius: 999px;
-      margin-bottom: 10px;
-      transition: color 0.4s ease, background-color 0.4s ease;
+      margin-bottom: 8px;
+      backdrop-filter: blur(4px);
     }
 
     .status-pulse {
       width: 7px;
       height: 7px;
       border-radius: 999px;
-      background: var(--accent);
-      opacity: 0.7;
+      background: #FFFDF9;
+      opacity: 0.9;
     }
 
     body.running .status-pulse {
@@ -301,73 +365,80 @@
     }
 
     @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 0.9; }
-      50% { transform: scale(1.45); opacity: 0.35; }
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.45); opacity: 0.38; }
     }
 
     .time-display {
-      font-size: clamp(5rem, 16vw, 8.5rem);
+      font-size: clamp(4.6rem, 15vw, 7.6rem);
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       line-height: 1.05;
       letter-spacing: -0.03em;
-      color: var(--text);
-      margin: 4px 0 18px;
+      color: #FFFDF9;
+      text-shadow: 0 4px 16px rgba(82, 42, 32, 0.16);
+      margin: 4px 0 14px;
       user-select: none;
     }
 
     .progress-track {
-      width: 100%;
-      height: 10px;
-      background: var(--surface);
+      width: 82%;
+      height: 9px;
+      background: rgba(255, 253, 249, 0.26);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      box-shadow: inset 0 1px 3px rgba(66, 36, 28, 0.12);
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: var(--accent);
+      background: #FFFDF9;
       border-radius: 999px;
-      transition: width 0.25s linear, background-color 0.4s ease;
+      transition: width 0.25s linear;
     }
 
     .encouragement {
-      font-size: 0.92rem;
-      color: var(--muted);
-      min-height: 1.4em;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: rgba(255, 253, 249, 0.92);
+      max-width: 290px;
+      min-height: 2.5em;
+      margin-bottom: 14px;
+      text-shadow: 0 1px 6px rgba(82, 42, 32, 0.1);
     }
 
-    /* Controls */
+    /* Buttons inside tomato - stay side by side */
     .controls {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin-top: 6px;
+      gap: 10px;
+      width: 100%;
     }
 
     .btn-primary {
       appearance: none;
       border: none;
-      background: var(--accent);
-      color: #FFFDF9;
+      background: #FFFDF9;
+      color: var(--accent);
       font-family: inherit;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       letter-spacing: 0.04em;
-      padding: 15px 42px;
+      padding: 13px 32px;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 10px 24px var(--accent-glow);
-      transition: background-color 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
-      min-width: 176px;
+      box-shadow: 0 10px 22px rgba(82, 42, 32, 0.16);
+      transition: transform 0.15s ease, box-shadow 0.25s ease, color 0.4s ease;
+      min-width: 148px;
+      white-space: nowrap;
     }
 
     .btn-primary:hover {
-      background: var(--accent-hover);
       transform: translateY(-1px);
+      box-shadow: 0 14px 26px rgba(82, 42, 32, 0.2);
     }
 
     .btn-primary:active {
@@ -376,33 +447,82 @@
 
     .btn-secondary {
       appearance: none;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--text);
+      border: 1.5px solid rgba(255, 253, 249, 0.52);
+      background: rgba(255, 253, 249, 0.18);
+      color: #FFFDF9;
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      padding: 15px 22px;
+      padding: 12px 22px;
       border-radius: 999px;
       cursor: pointer;
+      backdrop-filter: blur(4px);
       transition: background-color 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
     }
 
     .btn-secondary:hover {
-      background: var(--surface-hover);
+      background: rgba(255, 253, 249, 0.28);
     }
 
     .btn-secondary:active {
       transform: scale(0.97);
     }
 
+    /* Task card below tomato */
+    .task-card {
+      width: 100%;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 14px 18px 16px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .task-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 7px;
+      text-align: center;
+    }
+
+    .task-input {
+      width: 100%;
+      border: 1.5px solid transparent;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 13px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-align: center;
+      outline: none;
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .task-input::placeholder {
+      color: var(--muted);
+      opacity: 0.74;
+    }
+
+    .task-input:focus {
+      background: var(--card);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
     /* Stats Card */
     .stats-card {
+      width: 100%;
       background: var(--card);
       border-radius: 22px;
-      padding: 20px 24px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      padding: 18px 22px 20px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(255, 255, 255, 0.9);
     }
 
     .stats-header {
@@ -410,7 +530,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .stats-title {
@@ -427,20 +547,20 @@
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .stat-box {
       background: var(--surface);
-      border-radius: 16px;
-      padding: 13px 16px;
+      border-radius: 15px;
+      padding: 12px 14px;
       text-align: center;
       transition: background-color 0.4s ease;
     }
 
     .stat-value {
-      font-size: 1.5rem;
+      font-size: 1.42rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--text);
@@ -450,14 +570,14 @@
     .stat-label {
       font-size: 0.78rem;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .goal-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -483,133 +603,158 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       transition: all 0.35s ease;
     }
 
     .dot.done {
-      background: #CF8268;
+      background: #DA7B64;
       border-style: solid;
-      border-color: #CF8268;
+      border-color: #DA7B64;
       color: #FFFDF9;
-      box-shadow: 0 4px 10px rgba(207, 130, 104, 0.32);
+      box-shadow: 0 4px 10px rgba(200, 104, 82, 0.3);
       transform: scale(1.04);
     }
 
     .hint {
       text-align: center;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
-      opacity: 0.82;
+      opacity: 0.84;
       padding-top: 2px;
     }
 
     kbd {
       font-family: inherit;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
-      background: rgba(255, 253, 249, 0.85);
+      background: rgba(255, 253, 249, 0.88);
       border: 1px solid var(--line);
       border-radius: 6px;
       padding: 1px 6px;
       color: var(--text);
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 440px) {
       body {
-        padding: 16px 12px;
+        padding: 16px 12px 24px;
       }
 
-      .card {
-        padding: 22px 18px 24px;
-        border-radius: 24px;
+      .tomato-stem-wrap {
+        width: 146px;
+        height: 50px;
+        margin-bottom: -21px;
       }
 
-      .stats-card {
-        padding: 18px 18px;
-      }
-
-      .topbar {
-        margin-bottom: 18px;
-      }
-
-      .mode-btn {
-        font-size: 0.82rem;
-        padding: 9px 4px;
+      .tomato-body {
+        padding: 40px 20px 34px;
       }
 
       .time-display {
-        font-size: clamp(4.6rem, 20vw, 6.2rem);
+        font-size: clamp(4.2rem, 19vw, 5.6rem);
       }
 
-      .controls {
-        flex-direction: column;
-        width: 100%;
+      .btn-primary {
+        padding: 12px 26px;
+        min-width: 132px;
+        font-size: 0.98rem;
       }
 
-      .btn-primary,
       .btn-secondary {
-        width: 100%;
+        padding: 11px 18px;
+        font-size: 0.88rem;
+      }
+
+      .mode-btn {
+        font-size: 0.81rem;
+        padding: 8px 4px;
+      }
+
+      .stats-card {
+        padding: 16px 16px 18px;
       }
     }
   </style>
 </head>
 <body data-mode="focus">
   <main class="app">
-    <section class="card" aria-label="柔和專注番茄鐘">
-      <header class="topbar">
-        <div class="brand">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span>柔和專注番茄鐘</span>
-        </div>
-        <div class="sound-group">
-          <button type="button" class="chip-btn" id="previewSoundBtn" title="試聽完成提示音">🔔 試聽</button>
-          <button type="button" class="chip-btn" id="toggleSoundBtn" aria-pressed="true">🔊 提示音開</button>
-        </div>
-      </header>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>柔和專注番茄鐘</span>
+      </div>
+      <div class="sound-group">
+        <button type="button" class="chip-btn" id="previewSoundBtn" title="試聽完成提示音">🔔 試聽</button>
+        <button type="button" class="chip-btn" id="toggleSoundBtn" aria-pressed="true">🔊 提示音開</button>
+      </div>
+    </header>
 
-      <nav class="mode-switch" aria-label="計時模式切換">
-        <button type="button" class="mode-btn active" data-mode="focus">專注 25 分</button>
-        <button type="button" class="mode-btn" data-mode="short">短休息 5 分</button>
-        <button type="button" class="mode-btn" data-mode="long">長休息 15 分</button>
-      </nav>
+    <nav class="mode-switch" aria-label="計時模式切換">
+      <button type="button" class="mode-btn active" data-mode="focus">專注 25 分</button>
+      <button type="button" class="mode-btn" data-mode="short">短休息 5 分</button>
+      <button type="button" class="mode-btn" data-mode="long">長休息 15 分</button>
+    </nav>
 
-      <div class="task-box">
-        <label class="task-label" for="taskInput">現在只專注做這件事</label>
-        <input
-          type="text"
-          id="taskInput"
-          class="task-input"
-          placeholder="例如：完成報告第一段、背 20 個單字…"
-          maxlength="80"
-          autocomplete="off"
-        >
+    <div class="notice" id="notice" role="status" aria-live="polite">
+      <span id="noticeText"></span>
+      <button type="button" class="notice-close" id="noticeClose" aria-label="關閉提示">×</button>
+    </div>
+
+    <section class="tomato-stage" aria-label="柔霧番茄計時器">
+      <div class="tomato-stem-wrap" aria-hidden="true">
+        <svg viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Back side leaves -->
+          <path d="M90 34 C66 28, 38 30, 18 46 C40 48, 66 47, 90 39 Z" fill="#648E62"/>
+          <path d="M90 34 C114 28, 142 30, 162 46 C140 48, 114 47, 90 39 Z" fill="#648E62"/>
+          <!-- Front side curled leaves -->
+          <path d="M90 32 C72 22, 48 19, 30 28 C46 38, 69 40, 90 38 Z" fill="#7FA87C"/>
+          <path d="M90 32 C108 22, 132 19, 150 28 C134 38, 111 40, 90 38 Z" fill="#7FA87C"/>
+          <!-- Center small front leaf -->
+          <path d="M90 31 C80 41, 70 51, 56 58 C74 58, 86 51, 90 42 C94 51, 106 58, 124 58 C110 51, 100 41, 90 31 Z" fill="#8BB488"/>
+          <!-- Leaf highlight veins -->
+          <path d="M88 34 C74 30, 56 27, 41 29" stroke="#9FC59B" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+          <path d="M92 34 C106 30, 124 27, 139 29" stroke="#9FC59B" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+          <!-- Gently curved tomato stem -->
+          <path d="M87 35 C86 22, 91 11, 101 5 C103 4, 106 6, 104 9 C97 16, 95 24, 94 35 Z" fill="#5D845A"/>
+          <path d="M89 34 C88 23, 92 13, 100 7" stroke="#85AF82" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+        </svg>
       </div>
 
-      <div class="notice" id="notice" role="status" aria-live="polite">
-        <span id="noticeText"></span>
-        <button type="button" class="notice-close" id="noticeClose" aria-label="關閉提示">×</button>
-      </div>
+      <div class="tomato-body">
+        <div class="tomato-content">
+          <div class="status-pill">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span id="statusText">準備開始</span>
+          </div>
 
-      <div class="timer-section">
-        <div class="status-pill">
-          <span class="status-pulse" aria-hidden="true"></span>
-          <span id="statusText">準備開始</span>
+          <div class="time-display" id="timeDisplay" aria-live="off">25:00</div>
+
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+
+          <p class="encouragement" id="encouragement">深呼吸一口，選好一件小事，我們慢慢開始。</p>
+
+          <div class="controls">
+            <button type="button" class="btn-primary" id="startPauseBtn">開始專注</button>
+            <button type="button" class="btn-secondary" id="resetBtn">重置</button>
+          </div>
         </div>
-
-        <div class="time-display" id="timeDisplay" aria-live="off">25:00</div>
-
-        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-
-        <p class="encouragement" id="encouragement">深呼吸一口，選好一件小事，我們慢慢開始。</p>
       </div>
 
-      <div class="controls">
-        <button type="button" class="btn-primary" id="startPauseBtn">開始專注</button>
-        <button type="button" class="btn-secondary" id="resetBtn">重置</button>
-      </div>
+      <div class="tomato-ground-shadow" aria-hidden="true"></div>
+    </section>
+
+    <section class="task-card" aria-label="當前專注目標">
+      <label class="task-label" for="taskInput">現在只專注做這件事</label>
+      <input
+        type="text"
+        id="taskInput"
+        class="task-input"
+        placeholder="例如：完成報告第一段、背 20 個單字…"
+        maxlength="80"
+        autocomplete="off"
+      >
     </section>
 
     <section class="stats-card" aria-label="今日自律紀錄">
@@ -691,7 +836,6 @@
 
       let audioCtx = null;
 
-      // Safe localStorage helpers (handles file:// restrictions gracefully)
       function readStorage(key, fallback) {
         try {
           const val = window.localStorage.getItem(STORAGE_PREFIX + key);
@@ -744,7 +888,6 @@
         writeStorage("stats_" + getTodayKey(), JSON.stringify(stats));
       }
 
-      // DOM refs
       const modeBtns = document.querySelectorAll(".mode-btn");
       const taskInput = document.getElementById("taskInput");
       const timeDisplay = document.getElementById("timeDisplay");
@@ -765,7 +908,6 @@
       const goalText = document.getElementById("goalText");
       const goalDots = document.getElementById("goalDots");
 
-      // Web Audio soft triad chime (C5 -> E5 -> G5)
       function ensureAudio() {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return null;
@@ -784,7 +926,7 @@
         if (!ctx) return;
 
         const now = ctx.currentTime;
-        const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
+        const notes = [523.25, 659.25, 783.99];
         notes.forEach(function (freq, index) {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -803,7 +945,6 @@
         });
       }
 
-      // Rendering helpers
       function formatTime(ms) {
         const totalSeconds = Math.max(0, Math.ceil(ms / 1000));
         const mins = Math.floor(totalSeconds / 60);
@@ -891,7 +1032,6 @@
         }
       }
 
-      // Timer logic
       function stopTicker() {
         if (state.tickId !== null) {
           window.clearInterval(state.tickId);
@@ -986,7 +1126,6 @@
         renderTimer();
       }
 
-      // Events
       modeBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
           switchMode(btn.dataset.mode);
@@ -1038,7 +1177,6 @@
         }
       });
 
-      // Hydrate saved preferences
       taskInput.value = readStorage("task", "");
       state.soundEnabled = readStorage("sound", "1") !== "0";
 
